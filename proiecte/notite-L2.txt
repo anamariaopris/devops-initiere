@@ -26,3 +26,11 @@ POST /auth/login  fara campul password :
 
 [student] GET /teachers - > 403 Forbidden , cu tokenul studentului cererea api e ok, dar studentul nu are permisiunea de a vedeea lista 
 [student] GET /students - >200 ok 
+
+[student] POST /courses - > 403 Forbidden, cu token student, cererea api e ok,dar student nu are permisiunea de a adauga cursuri in lista;
+[profesor] POST /students - >  403 Forbidden, cu token profesor, cererea api e ok,dar profesor nu are permisiunea de a adauga studenti in lista;
+[profesor] POST /teachers - > 405 method not allowed , metoda nu exista 
+GET /students/abc - > 400 One or more validation errors occured , pentru ca am id gresit
+GET /students/0 - > 400 One or more validation errors occured , id-ul trebuie sa fie intre 1 si 9.22285...
+GET/students/99999 - > 404 Not Found, pentru ca id ul nu exista
+GET /students/find-by-email, fără parametrul email - > 400  "One or more validation errors occurred 

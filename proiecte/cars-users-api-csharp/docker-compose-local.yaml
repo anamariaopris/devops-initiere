@@ -24,9 +24,6 @@ services:
       mysql-service:
         condition: service_healthy
 
-    
-
-
 
 volumes:
   mysql_data:

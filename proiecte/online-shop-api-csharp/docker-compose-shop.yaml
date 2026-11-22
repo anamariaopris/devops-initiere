@@ -14,7 +14,7 @@ services:
       retries: 12
       start_period: 30s
     restart: unless-stopped
-  one-model:
+  online-shop:
     image: anamariaopris12/devops-shop:6.0
     ports:
       - 8300:8080

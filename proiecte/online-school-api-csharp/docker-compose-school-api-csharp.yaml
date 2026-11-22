@@ -14,7 +14,7 @@ services:
       retries: 12
       start_period: 30s
     restart: unless-stopped
-  one-model:
+  online-school:
     image: anamariaopris12/devops-school-api:5.0
     ports:
       - 8200:8080
