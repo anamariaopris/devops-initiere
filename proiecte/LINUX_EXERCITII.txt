@@ -1,0 +1,233 @@
+PS C:\mycode\devops\aws> ssh  -i aws-key.pem ubuntu@51.21.249.89
+Welcome to Ubuntu 26.04.1 LTS (GNU/Linux 7.0.0-1017-aws x86_64)
+
+ * Documentation:  https://docs.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Mon Nov 23 15:18:43 UTC 2026
+
+  System load:  0.0               Temperature:              -273.1 C
+  Usage of /:   4.8% of 95.85GB   Processes:                165
+  Memory usage: 9%                Users logged in:          0
+  Swap usage:   0%                IPv4 address for enp39s0: 172.31.16.15
+
+ * Ubuntu Pro delivers the most comprehensive open source security and
+   compliance features.
+
+   https://ubuntu.com/aws/pro
+
+Expanded Security Maintenance for Applications is not enabled.
+
+14 updates can be applied immediately.
+To see these additional updates run: apt list --upgradable
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+
+Last login: Mon Nov 23 15:16:06 2026 from 86.123.229.119
+ubuntu@ip-172-31-16-15:~$ uname -sr
+Linux 7.0.0-1017-aws
+ubuntu@ip-172-31-16-15:~$ 
+ubuntu@ip-172-31-16-15:~$ cat /etc/os-release
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+ubuntu@ip-172-31-16-15:~$ nproc
+2
+ubuntu@ip-172-31-16-15:~$ grep procesor -c /proc/cpuinfo
+0
+ubuntu@ip-172-31-16-15:~$ grep ^procesor^ -c /proc/cpuinfo
+0
+ubuntu@ip-172-31-16-15:~$ grep -c processor /proc/cpuinfo
+2
+ubuntu@ip-172-31-16-15:~$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       975Mi       6.4Gi       3.0Mi       490Mi       6.6Gi
+Swap:             0B          0B          0B
+ubuntu@ip-172-31-16-15:~$ uname -m
+x86_64
+ubuntu@ip-172-31-16-15:~$ system-detect-virt
+Command 'system-detect-virt' not found, did you mean:
+  command 'systemd-detect-virt' from deb systemd (259.5-0ubuntu3)
+Try: sudo apt install <deb name>
+ubuntu@ip-172-31-16-15:~$ systemd-detect-virt
+amazon
+ubuntu@ip-172-31-16-15:~$ ls /.
+bin  boot  dev  etc  home  lib  lib64  lost+found  media  mnt  opt  proc  root  run  sbin  snap  srv  sys  tmp  usr  var
+ubuntu@ip-172-31-16-15:~$ wich ls docker
+Command 'wich' not found, did you mean:
+  command 'wick' from snap wick (0+git.e34b005)
+  command 'wcch' from deb wcc (0.0.7+dfsg-2build2)
+  command 'wish' from deb tk (8.6.16build1)
+  command 'which' from deb debianutils (5.23.2build1)
+  command 'which' from deb gnu-which (2.21+dfsg-5build1)
+See 'snap info <snapname>' for additional versions.
+ubuntu@ip-172-31-16-15:~$ which ls docker
+/usr/bin/ls
+/usr/bin/docker
+ubuntu@ip-172-31-16-15:~$ -la /etc/hostname
+-la: command not found
+ubuntu@ip-172-31-16-15:~$ ls -la /etc/hostname.
+ls: cannot access '/etc/hostname.': No such file or directory
+ubuntu@ip-172-31-16-15:~$ ls /etc/hostname.
+ls: cannot access '/etc/hostname.': No such file or directory
+ubuntu@ip-172-31-16-15:~$ ls /etc/hostname
+/etc/hostname
+ubuntu@ip-172-31-16-15:~$ /etc/hostname
+-bash: /etc/hostname: Permission denied
+ubuntu@ip-172-31-16-15:~$ cat /etc/hostname
+ip-172-31-16-15
+ubuntu@ip-172-31-16-15:~$ ls -la
+total 36
+drwxr-x--- 4 ubuntu ubuntu 4096 Nov 19 18:57 .
+drwxr-xr-x 3 root   root   4096 Nov 19 18:39 ..
+-rw------- 1 ubuntu ubuntu  646 Nov 23 15:18 .bash_history
+-rw-r--r-- 1 ubuntu ubuntu  220 Feb 13  2026 .bash_logout
+-rw-r--r-- 1 ubuntu ubuntu 3771 Feb 13  2026 .bashrc
+drwx------ 2 ubuntu ubuntu 4096 Nov 19 18:48 .cache
+-rw-r--r-- 1 ubuntu ubuntu  807 Feb 13  2026 .profile
+drwx------ 2 ubuntu ubuntu 4096 Nov 19 18:39 .ssh
+-rw-rw-r-- 1 ubuntu ubuntu 2424 Nov 19 18:49 docker-compose-all.yaml
+ubuntu@ip-172-31-16-15:~$ cd test /dev/null 
+-bash: cd: too many arguments
+ubuntu@ip-172-31-16-15:~$ du -sh /usr/home/
+du: cannot access '/usr/home/': No such file or directory
+ubuntu@ip-172-31-16-15:~$ du -sh /usr /home
+2.1G    /usr
+44K     /home
+ubuntu@ip-172-31-16-15:~$ cd ~ && mkdir -p antrenament/{logs,config,date,vechi,proiect/src,proiect/test,proiect/docs}
+cd ~/antrenament
+awk 'function r(n) { x = (x * 75 + 74) % 65537; return x % n }
+BEGIN { x = 42
+split("/api/users /api/products /api/orders /login /swagger-ui.html /api/courses", u, " ")
+split("200 200 200 200 201 302 404 404 500 200", c, " ")
+for (i = 1; i <= 500; i++) {
+p = u[r(6) + 1]; m = ((p == "/login" || p == "/api/orders") && r(3) == 0) ? "POST" : "GET"
+printf "10.0.0.%d - - [06/Nov/2026:%02d:%02d:%02d +0200] \"%s %s HTTP/1.1\" %s %d\n",
+int(sqrt(r(529))) + 1, 8 + int(i / 60), i % 60, r(60), m, p, c[r(10) + 1], r(5000) + 100
+} }' > logs/access.log
+awk 'function r(n) { x = (x * 75 + 74) % 65537; return x % n }
+BEGIN { x = 7
+split("INFO INFO INFO INFO WARN WARN ERROR DEBUG INFO INFO", n, " ")
+split("UserService OrderService PaymentService AuthService", s, " ")
+for (i = 1; i <= 300; i++)
+printf "2026-11-06 %02d:%02d:%02d %-5s [%s] request %d took %d ms\n",
+9 + int(i / 60), i % 60, r(60), n[r(10) + 1], s[r(4) + 1], 1000 + i, r(900) + 10
+}' > logs/app.log
+printf '%s\n' '# configurare' 'server.port=8080' 'db.host=localhost' 'db.port=3306' \
+'db.user=root' '# db.password=secret' 'log.level=INFO' 'cache.enabled=true' > config/app.conf
+printf 'DB_PASSWORD=root\nJWT_SECRET=schimba-ma\n' > config/.env
+printf '%s\n' nume,oras,varsta,nota Ana,Cluj,19,9 Bogdan,Iasi,22,7 Carmen,Cluj,20,10 \
+Dan,Bucuresti,21,6 Elena,Iasi,19,8 Florin,Cluj,23,5 Gabi,Bucuresti,20,9 \
+Horia,Timisoara,22,7 Ioana,Cluj,21,10 Mihai,Iasi,20,4 > date/elevi.csv
+for n in 1 2 3; do echo "nota $n" > proiect/src/nota$n.txt; done
+echo "TODO: scrie testele" > proiect/test/todo.txt
+echo "TODO: documentatie" > proiect/README.md
+fallocate -l 8M date/mare.bin
+for n in 1 2 3; do fallocate -l ${n}M vechi/backup-$n.bak; done
+touch -d "10 days ago" vechi/*
+ubuntu@ip-172-31-16-15:~/antrenament$ pws
+Command 'pws' not found, but there are 15 similar ones.
+ubuntu@ip-172-31-16-15:~/antrenament$ pwd
+/home/ubuntu/antrenament
+ubuntu@ip-172-31-16-15:~/antrenament$ 
+ubuntu@ip-172-31-16-15:~/antrenament$ ls -la
+total 28
+drwxrwxr-x 7 ubuntu ubuntu 4096 Nov 23 22:04 .
+drwxr-x--- 5 ubuntu ubuntu 4096 Nov 23 22:04 ..
+drwxrwxr-x 2 ubuntu ubuntu 4096 Nov 23 22:04 config
+drwxrwxr-x 2 ubuntu ubuntu 4096 Nov 23 22:04 date
+drwxrwxr-x 2 ubuntu ubuntu 4096 Nov 23 22:04 logs
+drwxrwxr-x 5 ubuntu ubuntu 4096 Nov 23 22:04 proiect
+drwxrwxr-x 2 ubuntu ubuntu 4096 Nov 23 22:04 vechi
+ubuntu@ip-172-31-16-15:~/antrenament$ find . -type f 
+./date/elevi.csv
+./date/mare.bin
+./config/app.conf
+./config/.env
+./proiect/test/todo.txt
+./proiect/src/nota2.txt
+./proiect/src/nota3.txt
+./proiect/src/nota1.txt
+./proiect/README.md
+./logs/app.log
+./logs/access.log
+./vechi/backup-3.bak
+./vechi/backup-2.bak
+./vechi/backup-1.bak
+ubuntu@ip-172-31-16-15:~/antrenament$ wc -1
+error: unexpected argument '-1' found
+
+  tip: to pass '-1' as a value, use '-- -1'
+
+Usage: wc [OPTION]... [FILE]...
+
+For more information, try '--help'.
+ubuntu@ip-172-31-16-15:~/antrenament$ find . -type f | wc -1
+error: unexpected argument '-1' found
+
+  tip: to pass '-1' as a value, use '-- -1'
+
+Usage: wc [OPTION]... [FILE]...
+
+For more information, try '--help'.
+ubuntu@ip-172-31-16-15:~/antrenament$ find . -type f | wc -l
+14
+
+
+PAGINA 2 :
+
+ubuntu@ip-172-31-16-15:~/antrenament$ find . -type d
+.
+./date
+./config
+./proiect
+./proiect/test
+./proiect/src
+./proiect/docs
+./logs
+./vechi
+ubuntu@ip-172-31-16-15:~/antrenament$ find . -type d | wc -l
+9
+ubuntu@ip-172-31-16-15:~/antrenament$ mkdir -p proiect/docs/img proiect/docs/text
+ubuntu@ip-172-31-16-15:~/antrenament$ find proiect.docs -type d
+find: ‘proiect.docs’: No such file or directory
+ubuntu@ip-172-31-16-15:~/antrenament$ find proiect/docs -type d
+proiect/docs
+proiect/docs/img
+proiect/docs/text
+ubuntu@ip-172-31-16-15:~/antrenament$ cp config/app.conf proiect/docs/text/app.conf.bak
+ubuntu@ip-172-31-16-15:~/antrenament$ ls proiect/docs/text
+app.conf.bak
+ubuntu@ip-172-31-16-15:~/antrenament$ mv proiect/REDME.md proiect/docs/
+mv: cannot stat 'proiect/REDME.md': No such file or directory
+ubuntu@ip-172-31-16-15:~/antrenament$ mv proiect/README.md proiect/docs/
+ubuntu@ip-172-31-16-15:~/antrenament$ ls proiect
+docs  src  test
+ubuntu@ip-172-31-16-15:~/antrenament$ ls proiect/
+docs  src  test
+ubuntu@ip-172-31-16-15:~/antrenament$ rmdir proiect/docs/img
+ubuntu@ip-172-31-16-15:~/antrenament$ ls proiect
+docs  src  test
+ubuntu@ip-172-31-16-15:~/antrenament$ ls proiect/docs
+README.md  text
+ubuntu@ip-172-31-16-15:~/antrenament$ cp -r poriect /tmp/proiect-copie
+cp: cannot stat 'poriect': No such file or directory
+ubuntu@ip-172-31-16-15:~/antrenament$ cp -r proiect /tmp/proiect-copie
+ubuntu@ip-172-31-16-15:~/antrenament$ rm -r /tmp/proiect-copie
+ubuntu@ip-172-31-16-15:~/antrenament$ ls /tmp/proiect-copie
+ls: cannot access '/tmp/proiect-copie': No such file or directory
+ubuntu@ip-172-31-16-15:~/antrenament$ head -n 1 logs/access.log
+10.0.0.7 - - [06/Nov/2026:08:01:31 +0200] "GET /api/orders HTTP/1.1" 500 4433
