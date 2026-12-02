@@ -1,0 +1,15 @@
+services:
+  greeting-api:
+         image: devops-greeting-api:3.0
+         ports:
+          - 8121:8080      
+         environment:
+            App__greeting: "Buna ziua!"
+            maxNameLength: 20
+
+         healthcheck:
+            test: ["CMD", "curl", "-f", "http://localhost:8080/health/ready"]
+            interval: 10s
+            timeout: 3s
+            retries: 3
+            start_period: 10s

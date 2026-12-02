@@ -1,0 +1,16 @@
+services:
+   files:
+    image:  anamariaopris12/devops-files-api:2.0
+    ports:
+      - 8300:8080
+    volumes:
+     - files_data:/data/files
+    environment:
+       Seed__Enabled: true
+       Storage__MaxFileMb: 10
+
+   
+   
+
+volumes:
+  files_data:
